@@ -1,0 +1,13 @@
+#!/bin/sh
+# ScamOS Flex - application store wrapper.
+# GUI: KDE Discover. CLI: scamos-store search|install|remove <pkg>
+set -e
+case "${1:-}" in
+    search)  shift; exec apt-cache search "${@:-}" ;;
+    install) shift; exec pkexec apt-get install -y "$@" ;;
+    remove)  shift; exec pkexec apt-get remove -y "$@" ;;
+    update)  exec pkexec apt-get update ;;
+    upgrade) exec pkexec apt-get upgrade -y ;;
+    ""|--gui) exec discover ;;
+    *) echo "usage: scamos-store [search|install|remove|update|upgrade] [args]" >&2; exit 1 ;;
+esac

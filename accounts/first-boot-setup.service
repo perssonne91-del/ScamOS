@@ -1,0 +1,13 @@
+[Unit]
+Description=ScamOS Flex first-boot account setup
+After=graphical.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/first-boot-setup
+StandardInput=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+
+[Install]
+WantedBy=graphical.target

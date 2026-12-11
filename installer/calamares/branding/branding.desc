@@ -1,0 +1,23 @@
+# ScamOS Flex 0.1 - Calamares branding
+---
+componentName: scamos
+
+strings:
+    productName:         "ScamOS Flex"
+    shortProductName:    "ScamOS Flex"
+    version:             "0.1"
+    shortVersion:        "0.1"
+    versionedName:       "ScamOS Flex 0.1"
+    shortVersionedName:  "ScamOS Flex 0.1"
+    bootloaderEntryName: "ScamOS Flex"
+
+images:
+    productLogo:         "scamos.png"
+    productIcon:         "scamos.png"
+    productWelcome:      "scamos.png"
+
+slideshow: "show.qml"
+style:
+   sidebarBackground:    "#2b2b3d"
+   sidebarText:          "#ffffff"
+   sidebarTextSelect:    "#4d84c4"

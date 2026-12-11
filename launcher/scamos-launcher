@@ -1,0 +1,16 @@
+#!/bin/sh
+# ScamOS Flex - minimal favorites launcher (fallback menu, X11/Wayland).
+APPS="org.kde.konsole:Terminal
+org.kde.dolphin:Files
+org.kde.discover:Store
+calamares:Install ScamOS
+scamos-store:App Store (CLI)"
+
+choice=$(printf '%s\n' "$APPS" | awk -F: '{print $2}' | \
+    kdialog --title "ScamOS Flex" --menu "Applications" -- 2>/dev/null) || exit 0
+id=$(printf '%s\n' "$APPS" | awk -F: -v c="$choice" '$2==c {print $1}')
+
+case "$id" in
+    org.*|calamares) exec gtk-launch "$id" 2>/dev/null || exec "$id" ;;
+    *) exec "$id" ;;
+esac

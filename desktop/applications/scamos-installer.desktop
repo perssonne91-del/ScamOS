@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install ScamOS Flex
+Name[fr]=Installer ScamOS Flex
+Comment=Install ScamOS Flex to disk
+Exec=scamos-installer
+Icon=calamares
+Categories=System;

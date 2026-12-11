@@ -1,0 +1,16 @@
+#!/bin/sh
+# ScamOS Flex - first-boot account creation on installed systems.
+# Runs once (systemd oneshot). Removes itself from the boot chain after use.
+set -e
+[ -f /var/lib/scamos/first-boot-done ] && exit 0
+mkdir -p /var/lib/scamos
+
+/usr/bin/kdialog --title "ScamOS Flex" --inputbox "Choose your username:" "user" \
+    >/run/.scamos-user 2>/dev/null || USER_NAME=""
+USER_NAME=$(cat /run/.scamos-user 2>/dev/null || echo "")
+if [ -z "$USER_NAME" ]; then
+    USER_NAME="user"
+fi
+useradd -m -G sudo,netdev,plugdev,audio,video -s /bin/bash "$USER_NAME"
+passwd "$USER_NAME"
+touch /var/lib/scamos/first-boot-done

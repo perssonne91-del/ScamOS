@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ScamOS Store
+Name[fr]=Boutique ScamOS
+Comment=Install and manage applications
+Exec=scamos-store
+Icon=org.kde.discover
+Categories=System;PackageManager;

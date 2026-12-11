@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=ScamOS startup sound
+Comment=Plays the ScamOS "FAHHHH" startup sound at session login
+Exec=/usr/bin/paplay --volume=0.6 /usr/share/sounds/ScamOS/stereo/desktop-login.ogg
+TryExec=/usr/bin/paplay
+Terminal=false
+X-GNOME-Autostart-enabled=true
+OnlyShowIn=KDE;
