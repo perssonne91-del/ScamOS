@@ -1,0 +1,6 @@
+[Sound Theme]
+Name=ScamOS
+Directories=stereo
+
+[stereo]
+Output Profile=stereo
